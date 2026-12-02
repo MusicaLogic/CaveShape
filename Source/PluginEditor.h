@@ -13,20 +13,22 @@
 #include "Style/VisualStyle.h"
 #include "UI/ParaGraphiQComponent.h"
 
+namespace CaveShape{
+
 //==============================================================================
 /**
-*/
+ */
 class RoomShapeAudioProcessorEditor  : public juce::AudioProcessorEditor
 {
-public:
+    public:
     RoomShapeAudioProcessorEditor (RoomShapeAudioProcessor&);
     ~RoomShapeAudioProcessorEditor() override;
-
+    
     //==============================================================================
     void paint (juce::Graphics&) override;
     void resized() override;
-
-private:
+    
+    private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     RoomShapeAudioProcessor& audioProcessor;
@@ -46,6 +48,8 @@ private:
     // Temporary ParaGraphiQ stand-in
     class EQPlaceholderComponent;
     std::unique_ptr<EQPlaceholderComponent> eqPanel;
-
+    
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RoomShapeAudioProcessorEditor)
 };
+
+}

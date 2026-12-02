@@ -24,76 +24,80 @@
 #include <array>
 #include <atomic>
 
+namespace CaveShape{
+
 template <size_t NumBands>
 class SpectrumDataBuffer
 {
-public:
-
+    public:
+    
     using Spectrum = std::array<float, NumBands>;
-
-
+    
+    
     // ================================================================
     // Audio thread
     // ================================================================
-
+    
     void publishInput(const Spectrum& spectrum) noexcept
     {
         for (size_t i = 0; i < NumBands; ++i)
         {
             input[i].store(
-                spectrum[i],
-                std::memory_order_relaxed);
+                           spectrum[i],
+                           std::memory_order_relaxed);
         }
     }
-
-
+    
+    
     void publishOutput(const Spectrum& spectrum) noexcept
     {
         for (size_t i = 0; i < NumBands; ++i)
         {
             output[i].store(
-                spectrum[i],
-                std::memory_order_relaxed);
+                            spectrum[i],
+                            std::memory_order_relaxed);
         }
     }
-
-
+    
+    
     // ================================================================
     // GUI thread
     // ================================================================
-
+    
     Spectrum getInput() const noexcept
     {
         Spectrum result {};
-
+        
         for (size_t i = 0; i < NumBands; ++i)
         {
             result[i] =
-                input[i].load(
-                    std::memory_order_relaxed);
+            input[i].load(
+                          std::memory_order_relaxed);
         }
-
+        
         return result;
     }
-
-
+    
+    
     Spectrum getOutput() const noexcept
     {
         Spectrum result {};
-
+        
         for (size_t i = 0; i < NumBands; ++i)
         {
             result[i] =
-                output[i].load(
-                    std::memory_order_relaxed);
+            output[i].load(
+                           std::memory_order_relaxed);
         }
-
+        
         return result;
     }
-
-
-private:
-
+    
+    
+    private:
+    
     std::array<std::atomic<float>, NumBands> input {};
     std::array<std::atomic<float>, NumBands> output {};
 };
+
+}

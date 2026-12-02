@@ -13,6 +13,8 @@
 #include <array>
 #include "../State/EQState.h"
 
+namespace CaveShape{
+
 struct EQBand
 {
     double frequency;
@@ -55,12 +57,4 @@ inline constexpr std::array<double, 31> standardEQFrequencies =
     20000.0
 };
 
-//struct EQState
-//{
-//    std::array<float, 31> gains {};
-//
-//    EQState()
-//    {
-//        gains.fill(0.0f);
-//    }
-//};
+}

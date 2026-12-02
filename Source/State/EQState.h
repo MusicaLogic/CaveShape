@@ -12,9 +12,13 @@
 
 #include <array>
 
+namespace CaveShape{
+
 struct EQState
 {
     static constexpr std::size_t NumBands = 31;
-
+    
     std::array<float, NumBands> gains {};
 };
+
+}
